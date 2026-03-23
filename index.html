@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>RunCash 💰</title>
+<meta name="theme-color" content="#060910"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="RunCash"/>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="/icons/icon-512.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#060910;--bg2:#0b1120;--card:#0f1923;--card2:#131f2f;
+  --border:#1a2740;--border2:#243450;
+  --neon:#00f5a0;--neon-dim:rgba(0,245,160,0.12);
+  --cyan:#00d9f5;--cyan-dim:rgba(0,217,245,0.1);
+  --orange:#ff6b35;--yellow:#ffd60a;
+  --pink:#f72585;--red:#ff3860;--green:#00f5a0;
+  --text:#e2eaf4;--muted:#5a7a99;--muted2:#2d4160;
+  --fd:'Syne',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+body{font-family:var(--fm);background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+.screen{display:none;min-height:100vh;flex-direction:column;animation:fadeUp .3s ease}
+.screen.active{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* LOGIN */
+#loginScreen{background:var(--bg);align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.15;pointer-events:none}
+.g1{width:500px;height:500px;background:var(--neon);top:-150px;left:-150px}
+.g2{width:400px;height:400px;background:var(--cyan);bottom:-120px;right:-120px}
+.g3{width:300px;height:300px;background:var(--orange);top:40%;left:40%}
+.login-box{width:100%;max-width:440px;background:var(--card);border:1px solid var(--border2);border-radius:28px;padding:40px 32px;position:relative;z-index:1;box-shadow:0 0 80px rgba(0,245,160,0.07),0 30px 80px rgba(0,0,0,0.7)}
+.logo-wrap{text-align:center;margin-bottom:36px}
+.logo-icon{width:76px;height:76px;background:linear-gradient(135deg,var(--neon),var(--cyan));border-radius:22px;display:inline-flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:14px;box-shadow:0 0 40px rgba(0,245,160,0.35);animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 40px rgba(0,245,160,0.35)}50%{box-shadow:0 0 60px rgba(0,245,160,0.6)}}
+.logo-name{font-family:var(--fd);font-size:2.2rem;font-weight:800;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-tag{color:var(--muted);font-size:.68rem;letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.auth-tabs{display:flex;background:var(--bg2);border-radius:14px;padding:4px;margin-bottom:28px;gap:4px}
+.auth-tab{flex:1;text-align:center;padding:11px;border-radius:11px;font-family:var(--fd);font-size:.78rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .25s}
+.auth-tab.active{background:var(--card2);color:var(--neon);box-shadow:0 0 16px rgba(0,245,160,0.12)}
+.fg{margin-bottom:18px}
+.fl{display:block;font-size:.68rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.fi{width:100%;background:var(--bg2);border:1px solid var(--border2);color:var(--text);padding:13px 16px;border-radius:12px;font-family:var(--fm);font-size:.88rem;outline:none;transition:border .2s}
+.fi:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(0,245,160,0.08)}
+.fi::placeholder{color:var(--muted2)}
+.btn-main{width:100%;padding:15px;border-radius:13px;background:linear-gradient(135deg,var(--neon),var(--cyan));color:#050810;font-family:var(--fd);font-weight:800;font-size:.95rem;border:none;cursor:pointer;box-shadow:0 0 30px rgba(0,245,160,0.3);transition:all .2s;letter-spacing:.5px}
+.btn-main:hover{transform:translateY(-1px);box-shadow:0 0 40px rgba(0,245,160,0.45)}
+.divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--muted);font-size:.72rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.btn-google{width:100%;padding:13px;border-radius:13px;background:var(--card2);border:1px solid var(--border2);color:var(--text);font-family:var(--fd);font-weight:700;font-size:.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all .2s}
+.btn-google:hover{background:var(--border);transform:translateY(-1px)}
+.goog-svg{width:20px;height:20px}
+.auth-msg{margin-top:14px;padding:12px;border-radius:10px;font-size:.78rem;text-align:center;display:none}
+.auth-msg.err{background:rgba(255,56,96,0.12);border:1px solid rgba(255,56,96,0.3);color:var(--red)}
+.auth-msg.ok{background:rgba(0,245,160,0.1);border:1px solid rgba(0,245,160,0.3);color:var(--neon)}
+.auth-msg.warn{background:rgba(255,214,10,0.1);border:1px solid rgba(255,214,10,0.3);color:var(--yellow)}
+
+/* PENDING */
+#pendingScreen{background:var(--bg);align-items:center;justify-content:center;padding:20px;text-align:center}
+.pending-box{background:var(--card);border:1px solid var(--yellow);border-radius:24px;padding:40px 32px;max-width:400px;box-shadow:0 0 40px rgba(255,214,10,0.08)}
+.pending-icon{font-size:3.5rem;margin-bottom:16px}
+.pending-title{font-family:var(--fd);font-size:1.4rem;font-weight:800;color:var(--yellow);margin-bottom:10px}
+.pending-text{color:var(--muted);font-size:.82rem;line-height:1.7}
+.btn-sm-out{margin-top:24px;padding:11px 24px;border-radius:10px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-family:var(--fd);font-size:.78rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-sm-out:hover{border-color:var(--red);color:var(--red)}
+
+/* APP */
+#appScreen{background:var(--bg);padding-bottom:90px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(15,25,35,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+.topbar-logo{font-family:var(--fd);font-size:1.2rem;font-weight:800;background:linear-gradient(90deg,var(--neon),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.topbar-r{display:flex;align-items:center;gap:8px}
+.date-btn{font-size:.7rem;color:var(--muted);background:var(--card2);border:1px solid var(--border);padding:6px 12px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s}
+.date-btn:hover{border-color:var(--neon);color:var(--neon)}
+.icon-btn{width:36px;height:36px;border-radius:10px;background:var(--card2);border:1px solid var(--border);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.9rem;transition:all .2s}
+.icon-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* CALENDAR POPUP */
+.cal-popup{position:fixed;top:66px;right:14px;background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:18px;width:295px;box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:200;display:none;animation:fadeUp .2s ease}
+.cal-popup.open{display:block}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-nav-btn{width:30px;height:30px;border-radius:8px;background:var(--card2);border:1px solid var(--border);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.cal-nav-btn:hover{border-color:var(--neon);color:var(--neon)}
+.cal-month{font-family:var(--fd);font-weight:700;font-size:.85rem;color:var(--neon)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-hdr{font-size:.6rem;color:var(--muted);padding:4px 0;font-weight:600}
+.cal-cell{padding:7px 0;border-radius:6px;font-size:.73rem;cursor:pointer;transition:all .15s;color:var(--muted)}
+.cal-cell:hover{background:var(--border);color:var(--text)}
+.cal-cell.today{color:var(--cyan);font-weight:700}
+.cal-cell.sel{background:var(--neon);color:#060910;font-weight:700}
+.cal-cell.has-data::after{content:'';display:block;width:4px;height:4px;background:var(--neon);border-radius:50%;margin:1px auto 0}
+.cal-cell.sel::after{background:#060910}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(11,17,32,0.97);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:flex;align-items:center;padding:10px 0 max(10px,env(safe-area-inset-bottom));z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:4px 0;transition:all .2s}
+.ni-icon{font-size:1.1rem;color:var(--muted);transition:all .2s}
+.ni-label{font-size:.57rem;color:var(--muted);font-weight:600;letter-spacing:.5px;text-transform:uppercase;transition:all .2s}
+.ni.active .ni-icon,.ni.active .ni-label{color:var(--neon)}
+
+/* PAGES */
+.page{display:none;padding:18px;animation:fadeUp .3s ease}
+.page.active{display:block}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.card-title{font-family:var(--fd);font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.card-title i{color:var(--neon)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center}
+.chip.accent{border-color:rgba(0,245,160,0.3);background:rgba(0,245,160,0.04)}
+.chip.wide{grid-column:span 2}
+.chip-label{font-size:.63rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.chip-val{font-family:var(--fd);font-size:1.35rem;font-weight:800}
+.chip-val.neon{color:var(--neon)}
+.chip-val.cyan{color:var(--cyan)}
+.chip-val.orange{color:var(--orange)}
+.chip-val.yellow{color:var(--yellow)}
+
+/* PEDIDOS */
+.ped-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;position:relative}
+.ped-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.ped-badge{font-family:var(--fd);font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--neon-dim);color:var(--neon);border:1px solid rgba(0,245,160,0.2);white-space:nowrap}
+.ped-total{font-family:var(--fd);font-size:.92rem;font-weight:700;color:var(--green)}
+.ped-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ped-grid.full{grid-template-columns:1fr}
+.il{display:block;font-size:.63rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.il-note{font-size:.6rem;color:var(--muted2);display:block;margin-bottom:5px}
+.ifield{width:100%;background:var(--card);border:1px solid var(--border2);color:var(--text);padding:10px 12px;border-radius:10px;font-family:var(--fm);font-size:.86rem;outline:none;transition:border .2s}
+.ifield:focus{border-color:var(--neon);box-shadow:0 0 0 2px rgba(0,245,160,0.08)}
+.ifield::placeholder{color:var(--muted2)}
+.del-ped{background:rgba(255,56,96,0.1);border:1px solid rgba(255,56,96,0.2);color:var(--red);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.78rem;transition:all .2s;flex-shrink:0}
+.del-ped:hover{background:rgba(255,56,96,0.22)}
+
+/* REGRESO */
+.regreso-block{background:linear-gradient(135deg,rgba(0,217,245,0.06),rgba(0,245,160,0.04));border:1px dashed rgba(0,217,245,0.4);border-radius:14px;padding:14px;margin-bottom:10px}
+.regreso-title{font-family:var(--fd);font-size:.7rem;font-weight:700;color:var(--cyan);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+
+.btn-add-ped{width:100%;padding:12px;border-radius:12px;background:var(--neon-dim);border:1px dashed rgba(0,245,160,0.4);color:var(--neon);font-family:var(--fd);font-weight:700;font-size:.8rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-add-ped:hover{background:rgba(0,245,160,0.18)}
+
+/* TOTALS */
+.totals-card{background:linear-gradient(135deg,rgba(0,245,160,0.06),rgba(0,217,245,0.04));border:1px solid rgba(0,245,160,0.2);border-radius:18px;padding:18px;margin-bottom:14px}
+.trow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,0.06);font-size:.82rem}
+.trow:last-child{border-bottom:none;padding-top:12px}
+.trow-label{color:var(--muted)}
+.trow-val{font-weight:600}
+.trow-val.neon{color:var(--neon);font-family:var(--fd);font-size:1.45rem;font-weight:800}
+.trow-val.red{color:var(--red)}
+.trow-val.cyan{color:var(--cyan)}
+.trow-val.yellow{color:var(--yellow)}
+
+/* WEEKLY */
+.weekly{background:linear-gradient(135deg,var(--card),rgba(255,214,10,0.04));border:1px solid rgba(255,214,10,0.25);border-radius:18px;padding:18px}
+.weekly-title{font-family:var(--fd);font-size:.88rem;font-weight:800;color:var(--yellow);text-align:center;margin-bottom:3px}
+.weekly-range{font-size:.7rem;color:var(--muted);text-align:center;margin-bottom:14px}
+
+/* CHARTS */
+.chart-wrap{position:relative;height:210px;margin:8px 0}
+.period-pills{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.ppill{padding:7px 14px;border-radius:20px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:.7rem;font-weight:600;cursor:pointer;transition:all .2s}
+.ppill.active{background:var(--neon-dim);border-color:rgba(0,245,160,0.4);color:var(--neon)}
+
+/* GOALS */
+.goal-item{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px}
+.goal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.goal-name{font-family:var(--fd);font-size:.86rem;font-weight:700}
+.prog-bar{height:7px;background:var(--border);border-radius:4px;overflow:hidden;margin-bottom:7px}
+.prog-fill{height:100%;border-radius:4px;transition:width .5s ease}
+.goal-meta{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+.goal-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px}
+
+/* EXPORT */
+.exp-btn{display:flex;align-items:center;gap:12px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px;cursor:pointer;transition:all .2s;width:100%}
+.exp-btn:hover{border-color:var(--neon);transform:translateX(3px)}
+.exp-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.exp-name{font-family:var(--fd);font-weight:700;font-size:.88rem;text-align:left}
+.exp-desc{font-size:.7rem;color:var(--muted);margin-top:2px;text-align:left}
+
+/* ADMIN */
+.admin-banner{background:linear-gradient(135deg,rgba(247,37,133,0.1),rgba(255,107,53,0.08));border:1px solid rgba(247,37,133,0.3);border-radius:14px;padding:13px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.admin-badge{background:var(--pink);color:#fff;font-family:var(--fd);font-size:.63rem;font-weight:800;padding:3px 10px;border-radius:20px;letter-spacing:1px}
+.user-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.user-name-t{font-weight:600;font-size:.86rem}
+.user-email-t{font-size:.7rem;color:var(--muted)}
+.ustatus{font-size:.63rem;font-weight:700;padding:3px 10px;border-radius:20px;flex-shrink:0}
+.sp{background:rgba(255,214,10,0.15);color:var(--yellow);border:1px solid rgba(255,214,10,0.3)}
+.sa{background:rgba(0,245,160,0.1);color:var(--neon);border:1px solid rgba(0,245,160,0.2)}
+.sr{background:rgba(255,56,96,0.1);color:var(--red);border:1px solid rgba(255,56,96,0.2)}
+.uactions{display:flex;gap:6px;flex-shrink:0}
+.btn-app,.btn-rej{padding:6px 12px;border-radius:8px;font-family:var(--fd);font-size:.7rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+.btn-app{background:rgba(0,245,160,0.15);color:var(--neon);border:1px solid rgba(0,245,160,0.3)}
+.btn-app:hover{background:rgba(0,245,160,0.25)}
+.btn-rej{background:rgba(255,56,96,0.12);color:var(--red);border:1px solid rgba(255,56,96,0.25)}
+.btn-rej:hover{background:rgba(255,56,96,0.22)}
+
+/* PROFILE */
+.avatar{width:68px;height:68px;border-radius:18px;background:linear-gradient(135deg,var(--neon),var(--cyan));display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:1.7rem;font-weight:800;color:#060910;margin:0 auto 10px}
+.pname{font-family:var(--fd);font-size:1.1rem;font-weight:800;text-align:center}
+.pemail{font-size:.73rem;color:var(--muted);text-align:center;margin-bottom:18px}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--border)}
+.srow-label{font-size:.82rem}
+.srow-val{font-size:.76rem;color:var(--muted)}
+.btn-logout{width:100%;padding:13px;border-radius:12px;background:rgba(255,56,96,0.1);border:1px solid rgba(255,56,96,0.3);color:var(--red);font-family:var(--fd);font-weight:700;font-size:.86rem;cursor:pointer;margin-top:18px;transition:all .2s}
+.btn-logout:hover{background:rgba(255,56,96,0.2)}
+
+/* TOAST */
+.toast{position:fixed;bottom:98px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:11px 20px;font-size:.78rem;font-weight:600;opacity:0;transition:all .3s;z-index:999;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.green{border-color:rgba(0,245,160,0.4);color:var(--neon)}
+.toast.red{border-color:rgba(255,56,96,0.4);color:var(--red)}
+.toast.yellow{border-color:rgba(255,214,10,0.4);color:var(--yellow)}
+
+.empty{text-align:center;padding:32px 16px;color:var(--muted)}
+.empty i{font-size:2rem;margin-bottom:10px;display:block;opacity:.4}
+.empty p{font-size:.8rem;line-height:1.6}
+
+select.ifield{cursor:pointer}
+
+@media(min-width:600px){
+  .stats-row{grid-template-columns:1fr 1fr 1fr}
+  .chip.wide{grid-column:span 3}
+  .ped-grid{grid-template-columns:1fr 1fr 1fr}
+  .page{padding:24px 30px}
+}
+@media(min-width:860px){
+  #appScreen,
+  .topbar,
+  .bnav{max-width:860px;margin-left:auto;margin-right:auto}
+  .bnav{left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- LOGIN -->
+<div class="screen active" id="loginScreen">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="login-box">
+    <div class="logo-wrap">
+      <div class="logo-icon">💰</div>
+      <div class="logo-name">RunCash</div>
+      <div class="logo-tag">Tracker de ingresos · Delivery</div>
+    </div>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabL" onclick="switchTab('login')">Iniciar Sesión</div>
+      <div class="auth-tab" id="tabR" onclick="switchTab('reg')">Registrarse</div>
+    </div>
+    <div id="fLogin">
+      <div class="fg"><label class="fl">Correo</label><input class="fi" type="email" id="lEmail" placeholder="tu@correo.com"></div>
+      <div class="fg"><label class="fl">Contraseña</label><input class="fi" type="password" id="lPass" placeholder="••••••••"></div>
+      <button class="btn-main" onclick="doLogin()">Ingresar</button>
+    </div>
+    <div id="fReg" style="display:none">
+      <div class="fg"><label class="fl">Nombre</label><input class="fi" type="text" id="rName" placeholder="Tu nombre"></div>
+      <div class="fg"><label class="fl">Correo</label><input class="fi" type="email" id="rEmail" placeholder="tu@correo.com"></div>
+      <div class="fg"><label class="fl">Contraseña</label><input class="fi" type="password" id="rPass" placeholder="Mín. 6 caracteres"></div>
+      <div class="fg"><label class="fl">Confirmar</label><input class="fi" type="password" id="rPass2" placeholder="Repite la contraseña"></div>
+      <button class="btn-main" onclick="doRegister()">Crear cuenta</button>
+    </div>
+    <div class="divider">o continúa con</div>
+    <button class="btn-google" onclick="googleMsg()">
+      <svg class="goog-svg" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      Continuar con Google
+    </button>
+    <div class="auth-msg" id="authMsg"></div>
+    <div style="margin-top:16px;padding:12px;background:rgba(0,217,245,0.06);border:1px solid rgba(0,217,245,0.2);border-radius:10px;font-size:.68rem;color:var(--muted);text-align:center">
+      <strong style="color:var(--cyan)">Demo admin:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0b6a6f6662654b797e65686a7863256867">[email&#160;protected]</a> / admin1234
+    </div>
+  </div>
+</div>
+
+<!-- PENDING -->
+<div class="screen" id="pendingScreen">
+  <div class="pending-box">
+    <div class="pending-icon">⏳</div>
+    <div class="pending-title">Cuenta en revisión</div>
+    <div class="pending-text">Tu registro fue recibido correctamente.<br><br>Un administrador aprobará tu cuenta pronto. ¡Gracias por tu paciencia!</div>
+    <button class="btn-sm-out" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="screen" id="appScreen">
+  <div class="topbar">
+    <div class="topbar-logo">RunCash 💰</div>
+    <div class="topbar-r">
+      <div class="date-btn" id="dateBtn" onclick="toggleCal()">
+        <i class="fas fa-calendar-alt"></i><span id="dateLabel">Hoy</span>
+      </div>
+      <div class="icon-btn" onclick="goPage('profile')"><i class="fas fa-user"></i></div>
+    </div>
+  </div>
+
+  <!-- Calendar Popup -->
+  <div class="cal-popup" id="calPop">
+    <div class="cal-nav">
+      <button class="cal-nav-btn" onclick="calShift(-1)"><i class="fas fa-chevron-left"></i></button>
+      <span class="cal-month" id="calMonth"></span>
+      <button class="cal-nav-btn" onclick="calShift(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </div>
+
+  <div style="flex:1;overflow-y:auto">
+
+    <!-- TRACKER PAGE -->
+    <div class="page active" id="pageTracker">
+      <div class="card">
+        <div class="card-title"><i class="fas fa-truck"></i> Pedidos del día</div>
+        <div id="pedidosList"></div>
+        <div id="regresoWrap" style="display:none">
+          <div class="regreso-block">
+            <div class="regreso-title"><i class="fas fa-route"></i> Regreso al origen — Punto A</div>
+            <label class="il">Kilómetros de regreso</label>
+            <span class="il-note">Distancia desde el último punto hasta tu origen</span>
+            <input class="ifield" type="number" id="kmRegreso" placeholder="Ej: 9" oninput="calcTotals()">
+          </div>
+        </div>
+        <button class="btn-add-ped" onclick="addPedido()"><i class="fas fa-plus"></i> Agregar pedido</button>
+      </div>
+
+      <div class="totals-card">
+        <div class="trow"><span class="trow-label"><i class="fas fa-road" style="color:var(--cyan)"></i> Km cobrables</span><span class="trow-val cyan" id="tKm">0 km</span></div>
+        <div class="trow"><span class="trow-label"><i class="fas fa-boxes" style="color:var(--orange)"></i> Total SKUs</span><span class="trow-val" style="color:var(--orange)" id="tSkus">0 ítems</span></div>
+        <div class="trow"><span class="trow-label"><i class="fas fa-home" style="color:var(--yellow)"></i> Total Base</span><span class="trow-val yellow" id="tBase">$ 0</span></div>
+        <div class="trow"><span class="trow-label" style="font-weight:700">💵 Bruto del día</span><span class="trow-val neon" id="tBruto">$ 0</span></div>
+      </div>
+
+      <div class="weekly">
+        <div class="weekly-title"><i class="fas fa-calendar-week"></i> Balance Semanal</div>
+        <div class="weekly-range" id="wRange">-- al --</div>
+        <div class="trow"><span class="trow-label">Total Bruto</span><span class="trow-val" id="wGross">$ 0</span></div>
+        <div class="trow"><span class="trow-label">Retención 15.25%</span><span class="trow-val red" id="wTax">-$ 0</span></div>
+        <div class="trow"><span class="trow-label">Días trabajados</span><span class="trow-val" id="wDays">0</span></div>
+        <div class="trow"><span class="trow-label">Km total</span><span class="trow-val cyan" id="wKm">0 km</span></div>
+        <div class="trow" style="border:none"><span class="trow-label" style="font-weight:700">💵 LÍQUIDO A RECIBIR</span><span class="trow-val neon" id="wNet">$ 0</span></div>
+      </div>
+    </div>
+
+    <!-- CHARTS PAGE -->
+    <div class="page" id="pageCharts">
+      <div class="period-pills">
+        <div class="ppill active" onclick="setPeriod('week',this)">Esta semana</div>
+        <div class="ppill" onclick="setPeriod('month',this)">Este mes</div>
+        <div class="ppill" onclick="setPeriod('3m',this)">3 meses</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fas fa-chart-line"></i> Ganancias brutas</div>
+        <div class="chart-wrap"><canvas id="chartLine"></canvas></div>
+      </div>
+      <div class="stats-row">
+        <div class="chip accent"><div class="chip-label">Mejor día</div><div class="chip-val neon" id="sBest">$ 0</div></div>
+        <div class="chip"><div class="chip-label">Promedio/día</div><div class="chip-val cyan" id="sAvg">$ 0</div></div>
+        <div class="chip wide"><div class="chip-label">Total período</div><div class="chip-val neon" id="sTotal">$ 0</div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fas fa-chart-bar"></i> Km por día</div>
+        <div class="chart-wrap"><canvas id="chartKm"></canvas></div>
+      </div>
+    </div>
+
+    <!-- GOALS PAGE -->
+    <div class="page" id="pageGoals">
+      <div class="card">
+        <div class="card-title"><i class="fas fa-bullseye"></i> Nueva Meta</div>
+        <div class="goal-row">
+          <div><label class="il">Nombre</label><input class="ifield" type="text" id="gName" placeholder="Meta Junio"></div>
+          <div><label class="il">Monto ($)</label><input class="ifield" type="number" id="gAmt" placeholder="500000"></div>
+          <div><label class="il">Período</label><select class="ifield" id="gPer"><option value="week">Semana</option><option value="month" selected>Mes</option></select></div>
+        </div>
+        <button class="btn-add-ped" onclick="addGoal()"><i class="fas fa-plus"></i> Agregar meta</button>
+      </div>
+      <div id="goalsList"></div>
+    </div>
+
+    <!-- EXPORT PAGE -->
+    <div class="page" id="pageExport">
+      <div class="card">
+        <div class="card-title"><i class="fas fa-file-export"></i> Exportar reportes</div>
+        <button class="exp-btn" onclick="exportPDF()">
+          <div class="exp-icon" style="background:rgba(255,56,96,0.1);color:var(--red)"><i class="fas fa-file-pdf"></i></div>
+          <div><div class="exp-name">Reporte PDF</div><div class="exp-desc">Balance detallado del mes actual</div></div>
+          <i class="fas fa-chevron-right" style="color:var(--muted);margin-left:auto"></i>
+        </button>
+        <button class="exp-btn" onclick="exportCSV()">
+          <div class="exp-icon" style="background:rgba(0,245,160,0.1);color:var(--neon)"><i class="fas fa-file-csv"></i></div>
+          <div><div class="exp-name">Exportar CSV</div><div class="exp-desc">Para abrir en Excel o Google Sheets</div></div>
+          <i class="fas fa-chevron-right" style="color:var(--muted);margin-left:auto"></i>
+        </button>
+        <button class="exp-btn" onclick="exportJSON()">
+          <div class="exp-icon" style="background:rgba(0,217,245,0.1);color:var(--cyan)"><i class="fas fa-database"></i></div>
+          <div><div class="exp-name">Backup completo</div><div class="exp-desc">Respaldo JSON de todos tus datos</div></div>
+          <i class="fas fa-chevron-right" style="color:var(--muted);margin-left:auto"></i>
+        </button>
+      </div>
+      <div class="card"><div class="card-title"><i class="fas fa-table"></i> Vista previa mes actual</div><div id="expPreview" style="overflow-x:auto"></div></div>
+    </div>
+
+    <!-- ADMIN PAGE -->
+    <div class="page" id="pageAdmin">
+      <div class="admin-banner"><span class="admin-badge">ADMIN</span><span style="font-size:.78rem;color:var(--muted)">Panel de administración</span></div>
+      <div class="card"><div class="card-title"><i class="fas fa-clock"></i> Pendientes</div><div id="pendUsers"></div></div>
+      <div class="card"><div class="card-title"><i class="fas fa-users"></i> Todos los usuarios</div><div id="allUsers"></div></div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="page" id="pageProfile">
+      <div class="card" style="text-align:center;padding:26px">
+        <div class="avatar" id="profAvatar">?</div>
+        <div class="pname" id="profName">Usuario</div>
+        <div class="pemail" id="profEmail">email</div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="fas fa-cog"></i> Tarifas Zubale</div>
+        <div class="srow"><span class="srow-label">Tarifa por km</span><input class="ifield" type="number" id="cfgKm" value="240" style="width:90px;text-align:right" oninput="saveConfig()"></div>
+        <div class="srow"><span class="srow-label">Tarifa por SKU</span><input class="ifield" type="number" id="cfgItem" value="100" style="width:90px;text-align:right" oninput="saveConfig()"></div>
+        <div class="srow"><span class="srow-label">Base 1er pedido</span><input class="ifield" type="number" id="cfgBase" value="2500" style="width:90px;text-align:right" oninput="saveConfig()"></div>
+        <div class="srow" style="border:none"><span class="srow-label">Retención Chile</span><span class="srow-val">15.25% (2026)</span></div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> &nbsp;Cerrar sesión</button>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <div class="ni active" id="ni-tracker" onclick="goPage('tracker')"><i class="fas fa-truck ni-icon"></i><span class="ni-label">Tracker</span></div>
+    <div class="ni" id="ni-charts" onclick="goPage('charts')"><i class="fas fa-chart-line ni-icon"></i><span class="ni-label">Gráficas</span></div>
+    <div class="ni" id="ni-goals" onclick="goPage('goals')"><i class="fas fa-bullseye ni-icon"></i><span class="ni-label">Metas</span></div>
+    <div class="ni" id="ni-export" onclick="goPage('export')"><i class="fas fa-file-export ni-icon"></i><span class="ni-label">Exportar</span></div>
+    <div class="ni" id="ni-admin" onclick="goPage('admin')" style="display:none"><i class="fas fa-shield-alt ni-icon"></i><span class="ni-label">Admin</span></div>
+  </nav>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* ======= CONSTANTS ======= */
+const RETENCION = 0.1525;
+const ADMIN_EMAIL = 'admin@runcash.cl';
+const ADMIN_PASS = 'admin1234';
+
+/* ======= STATE ======= */
+const S = {
+  user: null,
+  date: isoToday(),
+  viewDate: new Date(),
+  period: 'week',
+  charts: {},
+  data: {},
+  users: {},
+  goals: [],
+  cfg: { km: 240, item: 100, base: 2500 }
+};
+
+function isoToday() {
+  const d = new Date();
+  return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+}
+function p2(n){ return String(n).padStart(2,'0') }
+function $$(id){ return document.getElementById(id) }
+function money(n){ return '$ '+Math.round(n||0).toLocaleString('es-CL') }
+
+/* ======= STORAGE ======= */
+function load() {
+  try{const d=localStorage.getItem('rc_data');if(d)S.data=JSON.parse(d)}catch(e){}
+  try{const u=localStorage.getItem('rc_users');if(u)S.users=JSON.parse(u)}catch(e){}
+  try{const g=localStorage.getItem('rc_goals');if(g)S.goals=JSON.parse(g)}catch(e){}
+  try{const c=localStorage.getItem('rc_cfg');if(c)S.cfg={...S.cfg,...JSON.parse(c)}}catch(e){}
+}
+function save() {
+  localStorage.setItem('rc_data',JSON.stringify(S.data));
+  localStorage.setItem('rc_users',JSON.stringify(S.users));
+  localStorage.setItem('rc_goals',JSON.stringify(S.goals));
+  localStorage.setItem('rc_cfg',JSON.stringify(S.cfg));
+}
+
+/* ======= AUTH ======= */
+function switchTab(t) {
+  $$('tabL').classList.toggle('active',t==='login');
+  $$('tabR').classList.toggle('active',t==='reg');
+  $$('fLogin').style.display=t==='login'?'block':'none';
+  $$('fReg').style.display=t==='reg'?'block':'none';
+  clearMsg();
+}
+function setMsg(txt,type='err'){const e=$$('authMsg');e.textContent=txt;e.className='auth-msg '+type;e.style.display='block'}
+function clearMsg(){$$('authMsg').style.display='none'}
+
+function doLogin() {
+  const email=$$('lEmail').value.trim(), pass=$$('lPass').value;
+  if(!email||!pass){setMsg('Completa todos los campos');return}
+  if(email===ADMIN_EMAIL && pass===ADMIN_PASS){
+    S.user={email,name:'Administrador',role:'admin',status:'approved'};
+    enterApp(); return;
+  }
+  load();
+  const u=S.users[email];
+  if(!u){setMsg('Usuario no encontrado');return}
+  if(u.password!==btoa(pass)){setMsg('Contraseña incorrecta');return}
+  if(u.status==='pending'){S.user=u;showScreen('pendingScreen');return}
+  if(u.status==='rejected'){setMsg('Cuenta rechazada. Contacta al administrador.');return}
+  S.user=u; enterApp();
+}
+
+function doRegister() {
+  const name=$$('rName').value.trim(),email=$$('rEmail').value.trim(),pass=$$('rPass').value,pass2=$$('rPass2').value;
+  if(!name||!email||!pass||!pass2){setMsg('Completa todos los campos');return}
+  if(pass.length<6){setMsg('Contraseña mínimo 6 caracteres');return}
+  if(pass!==pass2){setMsg('Las contraseñas no coinciden');return}
+  load();
+  if(S.users[email]){setMsg('Ya existe una cuenta con ese correo');return}
+  S.users[email]={email,name,password:btoa(pass),role:'user',status:'pending',createdAt:new Date().toISOString()};
+  save();
+  setMsg('✅ Cuenta creada. Espera aprobación del administrador.','ok');
+  setTimeout(()=>switchTab('login'),2800);
+}
+
+function googleMsg(){setMsg('⚠️ Google Login disponible al conectar con Firebase en producción.','warn')}
+
+function doLogout() {
+  S.user=null;
+  localStorage.removeItem('rc_session');
+  showScreen('loginScreen');
+  toast('Sesión cerrada','yellow');
+}
+
+function enterApp() {
+  if(S.user) localStorage.setItem('rc_session',JSON.stringify(S.user));
+  showScreen('appScreen');
+  $$('profName').textContent=S.user.name;
+  $$('profEmail').textContent=S.user.email;
+  $$('profAvatar').textContent=S.user.name.charAt(0).toUpperCase();
+  if(S.user.role==='admin') $$('ni-admin').style.display='flex';
+  $$('cfgKm').value=S.cfg.km;
+  $$('cfgItem').value=S.cfg.item;
+  $$('cfgBase').value=S.cfg.base;
+  goPage('tracker');
+  renderCal();
+  updateDateLabel();
+}
+
+function saveConfig() {
+  S.cfg.km=parseFloat($$('cfgKm').value)||240;
+  S.cfg.item=parseFloat($$('cfgItem').value)||100;
+  S.cfg.base=parseFloat($$('cfgBase').value)||2500;
+  save(); calcTotals(); toast('Configuración guardada','green');
+}
+
+/* ======= SCREENS/PAGES ======= */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $$(id).classList.add('active');
+}
+function goPage(name) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  $$('page'+name.charAt(0).toUpperCase()+name.slice(1)).classList.add('active');
+  const ni=$$('ni-'+name); if(ni) ni.classList.add('active');
+  $$('calPop').classList.remove('open');
+  if(name==='charts') renderCharts();
+  if(name==='goals') renderGoals();
+  if(name==='admin') renderAdmin();
+  if(name==='export') renderExpPreview();
+  if(name==='tracker'){renderPedidos();renderWeekly()}
+}
+
+/* ======= CALENDAR ======= */
+function toggleCal(){$$('calPop').classList.toggle('open');renderCal()}
+function renderCal() {
+  const y=S.viewDate.getFullYear(),m=S.viewDate.getMonth();
+  const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  $$('calMonth').textContent=`${MESES[m]} ${y}`;
+  let html=['L','M','X','J','V','S','D'].map(d=>`<div class="cal-hdr">${d}</div>`).join('');
+  const first=new Date(y,m,1).getDay(),off=first===0?6:first-1,tot=new Date(y,m+1,0).getDate();
+  const todayStr=isoToday();
+  for(let i=0;i<off;i++) html+='<div></div>';
+  for(let d=1;d<=tot;d++){
+    const iso=`${y}-${p2(m+1)}-${p2(d)}`;
+    const cls=['cal-cell',iso===S.date?'sel':'',iso===todayStr?'today':'',S.data[iso]?'has-data':''].join(' ').trim();
+    html+=`<div class="${cls}" onclick="selDate('${iso}')">${d}</div>`;
+  }
+  $$('calGrid').innerHTML=html;
+}
+function calShift(d){S.viewDate.setMonth(S.viewDate.getMonth()+d);renderCal()}
+function selDate(iso){S.date=iso;updateDateLabel();$$('calPop').classList.remove('open');renderPedidos();renderWeekly()}
+function updateDateLabel(){
+  const p=S.date.split('-');
+  const d=new Date(+p[0],+p[1]-1,+p[2]);
+  $$('dateLabel').textContent=S.date===isoToday()?'Hoy':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+}
+document.addEventListener('click',e=>{
+  const pop=$$('calPop'),btn=$$('dateBtn');
+  if(pop&&btn&&!pop.contains(e.target)&&!btn.contains(e.target)) pop.classList.remove('open');
+});
+
+/* ======= PEDIDOS ======= */
+function dayData(){
+  if(!S.data[S.date]) S.data[S.date]={};
+  const dd=S.data[S.date];
+  if(!dd.pedidos) dd.pedidos=[];
+  if(dd.kmRegreso===undefined) dd.kmRegreso='';
+  return dd;
+}
+
+function addPedido(){
+  const dd=dayData();
+  dd.pedidos.push({id:Date.now(),km:'',skus:''});
+  save(); renderPedidos();
+}
+
+function delPedido(i){
+  const dd=dayData();
+  dd.pedidos.splice(i,1);
+  save(); renderPedidos(); calcTotals();
+}
+
+function updPedido(i,k,v){
+  const dd=dayData();
+  if(!dd.pedidos[i]) return;
+  dd.pedidos[i][k]=v===''?'':parseFloat(v)||0;
+  save(); calcTotals();
+}
+
+function pedTotal(p,idx,total){
+  const km=parseFloat(p.km)||0, skus=parseFloat(p.skus)||0;
+  const isMulti=total>1;
+  const base=idx===0?S.cfg.base:Math.round(S.cfg.base*0.75);
+  const kmC=isMulti?km:km*2;
+  return (kmC*S.cfg.km)+(skus*S.cfg.item)+base;
+}
+
+function renderPedidos(){
+  const dd=dayData();
+  const peds=dd.pedidos;
+  const isMulti=peds.length>1;
+  const LABELS=['A','B','C','D','E','F','G'];
+  let html='';
+
+  if(!peds.length){
+    html=`<div class="empty"><i class="fas fa-plus-circle"></i><p>Sin pedidos aún.<br>Toca "Agregar pedido" para comenzar.</p></div>`;
+  }
+
+  peds.forEach((p,i)=>{
+    const from=LABELS[i]||i+1, to=LABELS[i+1]||(i+2);
+    const base=i===0?S.cfg.base:Math.round(S.cfg.base*0.75);
+    const total=pedTotal(p,i,peds.length);
+    let kmLbl, kmNote;
+    if(!isMulti){
+      kmLbl='Kilómetros recorridos';
+      kmNote='Se multiplica ×2 automáticamente (ida y vuelta)';
+    } else {
+      kmLbl=`Km Punto ${from} → Punto ${to}`;
+      kmNote=i===peds.length-1?'Distancia real (sin ×2, usa casilla de regreso)':'Distancia real entre puntos';
+    }
+    html+=`<div class="ped-block">
+      <div class="ped-head">
+        <span class="ped-badge">Pedido ${i+1} · Base ${money(base)}</span>
+        <span class="ped-total" id="pt-${i}">${money(total)}</span>
+        ${peds.length>1?`<button class="del-ped" onclick="delPedido(${i})"><i class="fas fa-times"></i></button>`:''}
+      </div>
+      <div class="ped-grid">
+        <div>
+          <label class="il">${kmLbl}</label>
+          <span class="il-note">${kmNote}</span>
+          <input class="ifield" type="number" value="${p.km}" placeholder="Ej: 8" oninput="updPedido(${i},'km',this.value)">
+        </div>
+        <div>
+          <label class="il">SKUs / Ítems</label>
+          <span class="il-note">Unidades entregadas</span>
+          <input class="ifield" type="number" value="${p.skus}" placeholder="Ej: 50" oninput="updPedido(${i},'skus',this.value)">
+        </div>
+      </div>
+    </div>`;
+  });
+
+  $$('pedidosList').innerHTML=html;
+
+  // Regreso block
+  const rw=$$('regresoWrap');
+  if(isMulti&&peds.length>0){
+    rw.style.display='block';
+    const inp=$$('kmRegreso');
+    if(inp) inp.value=dd.kmRegreso||'';
+  } else {
+    rw.style.display='none';
+  }
+  calcTotals();
+}
+
+function calcTotals(){
+  const dd=dayData();
+  const peds=dd.pedidos;
+  const isMulti=peds.length>1;
+  let tKm=0,tSkus=0,tBase=0,tBruto=0;
+
+  peds.forEach((p,i)=>{
+    const km=parseFloat(p.km)||0,skus=parseFloat(p.skus)||0;
+    const base=i===0?S.cfg.base:Math.round(S.cfg.base*0.75);
+    const kmC=isMulti?km:km*2;
+    tKm+=kmC; tSkus+=skus; tBase+=base;
+    tBruto+=(kmC*S.cfg.km)+(skus*S.cfg.item)+base;
+    // update row total display
+    const pt=$$(`pt-${i}`);
+    if(pt) pt.textContent=money(pedTotal(p,i,peds.length));
+  });
+
+  if(isMulti){
+    const kr=parseFloat($$('kmRegreso')?.value)||0;
+    dd.kmRegreso=kr;
+    tKm+=kr; tBruto+=kr*S.cfg.km;
+  }
+
+  dd.bruto=tBruto; dd.kmTotal=tKm;
+  save(); renderCal();
+
+  $$('tKm').textContent=`${Math.round(tKm)} km`;
+  $$('tSkus').textContent=`${tSkus} ítems`;
+  $$('tBase').textContent=money(tBase);
+  $$('tBruto').textContent=money(tBruto);
+  renderWeekly();
+}
+
+/* ======= WEEKLY ======= */
+function renderWeekly(){
+  const cur=new Date(S.date+'T00:00:00');
+  const dow=cur.getDay()===0?7:cur.getDay();
+  cur.setDate(cur.getDate()-(dow-1));
+  const start=new Date(cur);
+  let bruto=0,km=0,dias=0;
+  for(let i=0;i<7;i++){
+    const iso=`${cur.getFullYear()}-${p2(cur.getMonth()+1)}-${p2(cur.getDate())}`;
+    const dd=S.data[iso];
+    if(dd&&dd.pedidos&&dd.pedidos.length>0){bruto+=dd.bruto||0;km+=dd.kmTotal||0;dias++}
+    cur.setDate(cur.getDate()+1);
+  }
+  cur.setDate(cur.getDate()-1);
+  const tax=bruto*RETENCION,net=bruto-tax;
+  const MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  $$('wRange').textContent=`${start.getDate()} ${MO[start.getMonth()]} — ${cur.getDate()} ${MO[cur.getMonth()]}`;
+  $$('wGross').textContent=money(bruto);
+  $$('wTax').textContent=`-${money(tax)}`;
+  $$('wNet').textContent=money(net);
+  $$('wDays').textContent=dias;
+  $$('wKm').textContent=`${Math.round(km)} km`;
+}
+
+/* ======= CHARTS ======= */
+function setPeriod(p,el){
+  document.querySelectorAll('.ppill').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active'); S.period=p; renderCharts();
+}
+
+function getChartData(){
+  const n=S.period==='week'?7:S.period==='month'?30:90;
+  const labels=[],brutos=[],kms=[];
+  const now=new Date();
+  for(let i=n-1;i>=0;i--){
+    const d=new Date(now); d.setDate(now.getDate()-i);
+    const iso=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+    const dd=S.data[iso];
+    labels.push(S.period==='week'?['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][d.getDay()]:`${d.getDate()}/${d.getMonth()+1}`);
+    brutos.push(dd?.bruto||0);
+    kms.push(dd?.kmTotal||0);
+  }
+  return {labels,brutos,kms};
+}
+
+function renderCharts(){
+  const {labels,brutos,kms}=getChartData();
+  const best=Math.max(...brutos);
+  const worked=brutos.filter(b=>b>0);
+  const avg=worked.length?worked.reduce((a,b)=>a+b,0)/worked.length:0;
+  $$('sBest').textContent=money(best);
+  $$('sAvg').textContent=money(avg);
+  $$('sTotal').textContent=money(brutos.reduce((a,b)=>a+b,0));
+
+  const tOpts=(type)=>({
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{backgroundColor:'#0f1923',borderColor:'#243450',borderWidth:1,titleColor:'#e2eaf4',bodyColor:'#00f5a0',callbacks:{label:ctx=>' '+money(ctx.raw)}}},
+    scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#5a7a99',font:{size:10}}},
+      y:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#5a7a99',font:{size:10},callback:v=>v>=1000?`$${(v/1000).toFixed(0)}k`:v}}}
+  });
+
+  if(S.charts.line){S.charts.line.destroy();delete S.charts.line}
+  if(S.charts.km){S.charts.km.destroy();delete S.charts.km}
+
+  const ctx1=$$('chartLine').getContext('2d');
+  const g1=ctx1.createLinearGradient(0,0,0,200);
+  g1.addColorStop(0,'rgba(0,245,160,0.3)'); g1.addColorStop(1,'rgba(0,245,160,0)');
+  S.charts.line=new Chart(ctx1,{type:'line',data:{labels,datasets:[{data:brutos,borderColor:'#00f5a0',backgroundColor:g1,borderWidth:2.5,pointBackgroundColor:'#00f5a0',pointRadius:4,pointHoverRadius:6,tension:0.4,fill:true}]},options:tOpts()});
+
+  const ctx2=$$('chartKm').getContext('2d');
+  const g2=ctx2.createLinearGradient(0,0,0,200);
+  g2.addColorStop(0,'rgba(0,217,245,0.5)'); g2.addColorStop(1,'rgba(0,217,245,0.05)');
+  const kmOpts={...tOpts()};
+  kmOpts.plugins.tooltip.callbacks.label=ctx=>` ${ctx.raw} km`;
+  S.charts.km=new Chart(ctx2,{type:'bar',data:{labels,datasets:[{data:kms,backgroundColor:g2,borderColor:'#00d9f5',borderWidth:1.5,borderRadius:6,borderSkipped:false}]},options:kmOpts});
+}
+
+/* ======= GOALS ======= */
+function addGoal(){
+  const name=$$('gName').value.trim(),amt=parseFloat($$('gAmt').value)||0,per=$$('gPer').value;
+  if(!name||!amt){toast('Completa nombre y monto','red');return}
+  S.goals.push({id:Date.now(),name,amount:amt,period:per,createdAt:S.date});
+  save(); $$('gName').value=''; $$('gAmt').value='';
+  renderGoals(); toast('Meta agregada ✓','green');
+}
+
+function delGoal(id){
+  S.goals=S.goals.filter(g=>g.id!==id);
+  save(); renderGoals(); toast('Meta eliminada','yellow');
+}
+
+function goalProgress(g){
+  const now=new Date();let earned=0;
+  if(g.period==='week'){
+    const cur2=new Date();const dow=cur2.getDay()===0?7:cur2.getDay();cur2.setDate(cur2.getDate()-(dow-1));
+    for(let i=0;i<7;i++){const iso=`${cur2.getFullYear()}-${p2(cur2.getMonth()+1)}-${p2(cur2.getDate())}`;earned+=S.data[iso]?.bruto||0;cur2.setDate(cur2.getDate()+1)}
+  } else {
+    const pre=`${now.getFullYear()}-${p2(now.getMonth()+1)}`;
+    Object.keys(S.data).forEach(k=>{if(k.startsWith(pre))earned+=S.data[k]?.bruto||0});
+  }
+  return{earned,pct:Math.min(100,Math.round((earned/g.amount)*100))};
+}
+
+function renderGoals(){
+  const el=$$('goalsList');
+  if(!S.goals.length){el.innerHTML=`<div class="empty"><i class="fas fa-bullseye"></i><p>Sin metas aún.</p></div>`;return}
+  const colors=['#00f5a0','#00d9f5','#ffd60a','#ff6b35','#f72585'];
+  el.innerHTML=S.goals.map((g,i)=>{
+    const{earned,pct}=goalProgress(g);
+    const c=colors[i%colors.length],rem=Math.max(0,g.amount-earned);
+    return `<div class="goal-item">
+      <div class="goal-head">
+        <div><div class="goal-name">${g.name}</div><div style="font-size:.68rem;color:var(--muted);margin-top:2px">${g.period==='week'?'Semanal':'Mensual'} · ${money(g.amount)}</div></div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="font-family:var(--fd);font-weight:700;color:${c}">${pct}%</span>
+          <button style="background:none;border:none;color:var(--muted);cursor:pointer" onclick="delGoal(${g.id})"><i class="fas fa-trash"></i></button>
+        </div>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${c}"></div></div>
+      <div class="goal-meta"><span>Ganado: ${money(earned)}</span><span style="color:${rem===0?'var(--neon)':'var(--muted)'}">${rem===0?'✅ ¡Cumplida!':'Falta: '+money(rem)}</span></div>
+    </div>`;
+  }).join('');
+}
+
+/* ======= EXPORT ======= */
+function renderExpPreview(){
+  const now=new Date(),pre=`${now.getFullYear()}-${p2(now.getMonth()+1)}`;
+  const days=Object.keys(S.data).filter(k=>k.startsWith(pre)).sort();
+  if(!days.length){$$('expPreview').innerHTML=`<div class="empty"><i class="fas fa-inbox"></i><p>Sin datos este mes</p></div>`;return}
+  let html=`<table style="width:100%;border-collapse:collapse;font-size:.73rem"><thead><tr style="color:var(--neon);border-bottom:1px solid var(--border)">
+    <th style="text-align:left;padding:7px 3px">Fecha</th><th style="text-align:right;padding:7px 3px">Ped.</th>
+    <th style="text-align:right;padding:7px 3px">Km</th><th style="text-align:right;padding:7px 3px">Bruto</th>
+    <th style="text-align:right;padding:7px 3px">Líquido</th></tr></thead><tbody>`;
+  let tot=0;
+  days.forEach(d=>{
+    const dd=S.data[d];const b=dd?.bruto||0;tot+=b;
+    const pp=d.split('-');
+    html+=`<tr style="border-bottom:1px solid rgba(255,255,255,0.04)">
+      <td style="padding:7px 3px">${pp[2]}/${pp[1]}</td>
+      <td style="text-align:right;padding:7px 3px;color:var(--cyan)">${(dd?.pedidos||[]).length}</td>
+      <td style="text-align:right;padding:7px 3px">${Math.round(dd?.kmTotal||0)}</td>
+      <td style="text-align:right;padding:7px 3px">${money(b)}</td>
+      <td style="text-align:right;padding:7px 3px;color:var(--neon)">${money(b*(1-RETENCION))}</td>
+    </tr>`;
+  });
+  html+=`<tr><td colspan="3" style="padding:9px 3px;font-weight:700">TOTAL</td>
+    <td style="text-align:right;padding:9px 3px;color:var(--yellow);font-weight:700">${money(tot)}</td>
+    <td style="text-align:right;padding:9px 3px;color:var(--neon);font-weight:700">${money(tot*(1-RETENCION))}</td>
+  </tr></tbody></table>`;
+  $$('expPreview').innerHTML=html;
+}
+
+function exportCSV(){
+  const now=new Date(),pre=`${now.getFullYear()}-${p2(now.getMonth()+1)}`;
+  const days=Object.keys(S.data).filter(k=>k.startsWith(pre)).sort();
+  let csv='Fecha,Pedidos,Km Total,Bruto,Retención,Líquido\n';
+  days.forEach(d=>{
+    const dd=S.data[d];const b=dd?.bruto||0,tax=b*RETENCION;
+    csv+=`${d},${(dd?.pedidos||[]).length},${Math.round(dd?.kmTotal||0)},${Math.round(b)},${Math.round(tax)},${Math.round(b-tax)}\n`;
+  });
+  dlFile(csv,'runcash_reporte.csv','text/csv');
+  toast('CSV descargado ✓','green');
+}
+
+function exportJSON(){
+  dlFile(JSON.stringify(S.data,null,2),'runcash_backup.json','application/json');
+  toast('Backup descargado ✓','green');
+}
+
+function exportPDF(){
+  const now=new Date();
+  const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const pre=`${now.getFullYear()}-${p2(now.getMonth()+1)}`;
+  const days=Object.keys(S.data).filter(k=>k.startsWith(pre)).sort();
+  let tot=0,rows='';
+  days.forEach(d=>{
+    const dd=S.data[d];const b=dd?.bruto||0;tot+=b;
+    const pp=d.split('-');
+    rows+=`<tr><td>${pp[2]}/${pp[1]}</td><td>${(dd?.pedidos||[]).length}</td><td>${Math.round(dd?.kmTotal||0)}</td><td>$${Math.round(b).toLocaleString('es-CL')}</td><td>$${Math.round(b*(1-RETENCION)).toLocaleString('es-CL')}</td></tr>`;
+  });
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>
+    body{font-family:Arial,sans-serif;padding:30px;color:#222}
+    h1{color:#00a86b}table{width:100%;border-collapse:collapse;margin-top:15px}
+    th{background:#0a192f;color:#00f5a0;padding:10px;text-align:left;font-size:13px}
+    td{padding:9px;border-bottom:1px solid #eee;font-size:13px}tr:nth-child(even){background:#f5f5f5}
+    .tot{background:#e8f5e9;font-weight:bold}.foot{margin-top:20px;font-size:11px;color:#999}
+  </style></head><body>
+    <h1>💰 RunCash — Reporte ${MESES[now.getMonth()]} ${now.getFullYear()}</h1>
+    <p>Usuario: <strong>${S.user?.name}</strong> | ${new Date().toLocaleString('es-CL')}</p>
+    <table><thead><tr><th>Fecha</th><th>Pedidos</th><th>Km</th><th>Bruto</th><th>Líquido</th></tr></thead>
+    <tbody>${rows}<tr class="tot"><td colspan="3">TOTAL MES</td><td>$${Math.round(tot).toLocaleString('es-CL')}</td><td>$${Math.round(tot*(1-RETENCION)).toLocaleString('es-CL')}</td></tr></tbody></table>
+    <p class="foot">Retención boleta 15.25% aplicada. RunCash © 2026</p>
+  </body></html>`;
+  const w=window.open('','_blank');
+  w.document.write(html);w.document.close();
+  setTimeout(()=>w.print(),500);
+  toast('PDF generado ✓','green');
+}
+
+function dlFile(content,name,mime){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:mime}));
+  a.download=name; a.click();
+}
+
+/* ======= ADMIN ======= */
+function renderAdmin(){
+  if(S.user?.role!=='admin') return;
+  const users=Object.values(S.users);
+  const pend=users.filter(u=>u.status==='pending');
+  $$('pendUsers').innerHTML=pend.length?pend.map(uCard).join(''):`<div class="empty"><i class="fas fa-check-circle"></i><p>Sin pendientes</p></div>`;
+  $$('allUsers').innerHTML=users.length?users.map(u=>uCard(u,true)).join(''):`<div class="empty"><i class="fas fa-users"></i><p>Sin usuarios</p></div>`;
+}
+
+function uCard(u){
+  const sc={pending:'sp',approved:'sa',rejected:'sr'}[u.status];
+  const sl={pending:'Pendiente',approved:'Aprobado',rejected:'Rechazado'}[u.status];
+  const acts=u.status==='pending'
+    ?`<button class="btn-app" onclick="approveU('${u.email}')">Aprobar</button><button class="btn-rej" onclick="rejectU('${u.email}')">Rechazar</button>`
+    :u.status==='approved'
+    ?`<button class="btn-rej" onclick="rejectU('${u.email}')">Revocar</button>`
+    :`<button class="btn-app" onclick="approveU('${u.email}')">Aprobar</button>`;
+  return `<div class="user-card">
+    <div style="flex:1;min-width:0"><div class="user-name-t">${u.name}</div><div class="user-email-t">${u.email}</div></div>
+    <span class="ustatus ${sc}">${sl}</span>
+    <div class="uactions">${acts}</div>
+  </div>`;
+}
+
+function approveU(email){
+  if(!S.users[email]) return;
+  S.users[email].status='approved'; save(); renderAdmin();
+  toast(`✅ ${S.users[email].name} aprobado`,'green');
+}
+function rejectU(email){
+  if(!S.users[email]) return;
+  S.users[email].status='rejected'; save(); renderAdmin();
+  toast('Usuario rechazado','red');
+}
+
+/* ======= TOAST ======= */
+let _tt;
+function toast(msg,type='green'){
+  const t=$$('toast');t.textContent=msg;t.className=`toast show ${type}`;
+  clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+/* ======= SEED DEMO DATA ======= */
+function seedDemo(){
+  const now=new Date();
+  for(let i=6;i>=0;i--){
+    const d=new Date(now);d.setDate(now.getDate()-i);
+    const iso=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+    if(d.getDay()===0||S.data[iso]) continue;
+    const n=Math.floor(Math.random()*3)+1;
+    const peds=[];
+    for(let j=0;j<n;j++) peds.push({id:Date.now()+j,km:Math.floor(Math.random()*12)+4,skus:Math.floor(Math.random()*60)+20});
+    let bruto=0,kmT=0;
+    const isM=n>1;
+    peds.forEach((p,idx)=>{
+      const base=idx===0?S.cfg.base:Math.round(S.cfg.base*0.75);
+      const kmC=isM?p.km:p.km*2;
+      bruto+=(kmC*S.cfg.km)+(p.skus*S.cfg.item)+base;kmT+=kmC;
+    });
+    if(isM){const kr=Math.floor(Math.random()*8)+3;bruto+=kr*S.cfg.km;kmT+=kr;}
+    S.data[iso]={pedidos:peds,bruto,kmTotal:kmT,kmRegreso:isM?Math.floor(Math.random()*8)+3:''};
+  }
+  save();
+}
+
+/* ======= SERVICE WORKER REGISTRATION ======= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('[RunCash] SW registrado:', reg.scope))
+      .catch(err => console.warn('[RunCash] SW error:', err));
+  });
+}
+
+/* ======= PWA INSTALL PROMPT ======= */
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  // Mostrar botón de instalación si está disponible
+  const btn = document.createElement('button');
+  btn.innerHTML = '📲 Instalar RunCash';
+  btn.style.cssText = `
+    position:fixed;top:70px;left:50%;transform:translateX(-50%);
+    padding:10px 22px;border-radius:20px;z-index:999;
+    background:linear-gradient(135deg,#00f5a0,#00d9f5);
+    color:#060910;font-weight:800;font-size:.8rem;border:none;
+    cursor:pointer;box-shadow:0 4px 20px rgba(0,245,160,0.4);
+    animation:fadeUp .3s ease;white-space:nowrap;
+  `;
+  btn.onclick = () => {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { btn.remove(); deferredPrompt = null; });
+  };
+  document.body.appendChild(btn);
+  setTimeout(() => { if(btn.parentNode) btn.remove(); }, 8000);
+});
+
+/* ======= INIT ======= */
+load();
+seedDemo();
+
+// Restore session
+try{
+  const sess=localStorage.getItem('rc_session');
+  if(sess){
+    S.user=JSON.pars
